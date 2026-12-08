@@ -18,6 +18,7 @@ import { renderFooter } from './ui/footer.js';
 import { initFeedback, isFeedbackEnabled } from './ui/feedback.js';
 import { createRefreshControl } from './ui/refresh.js';
 import { bindShare, buildSharePayload } from './ui/share.js';
+import { bindInstall, initInstall } from './ui/install.js';
 import { initAnalytics, shouldLoadAnalytics } from './ui/analytics.js';
 import { focusables, setUiTranslator, stableSelector } from './ui/focus.js';
 import { emptyState } from './sections/common.js';
@@ -327,6 +328,7 @@ function paintFooter() {
   try {
     setHTML(footer, renderFooter(model.config, t));
     bindShare(footer, { t, getPayload: sharePayload });
+    bindInstall(footer, { t });
   } catch (err) {
     console.error('[main] el pie falló:', err);
   }
@@ -393,6 +395,8 @@ async function boot() {
   i18n.apply(document);
   bindLanguage();
   bindShare(q('.header-tools'), { t, getPayload: sharePayload }); // compartir (icono de la cabecera)
+  initInstall(); // app instalable: service worker + aviso de instalación
+  bindInstall(q('.header-tools'), { t }); // descargar como app (icono de la cabecera)
   // Un loader que falla nunca debe impedir la carga de datos.
   let loader;
   try {

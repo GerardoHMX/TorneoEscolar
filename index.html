@@ -36,7 +36,7 @@
     <!-- Logo del torneo (imagen principal del hero): descarga temprana para el LCP -->
     <link rel="preload" href="img/logo-torneo.webp" as="image" type="image/webp" fetchpriority="high">
     <!-- Tailwind + tokens + base (npm run build-css) -->
-    <link rel="stylesheet" href="dist/output.css?v=20261122">
+    <link rel="stylesheet" href="dist/output.css?v=20261208">
     <!-- Datos (CSV de Sheets), imágenes de Drive y el fondo del hero: conexiones y descarga tempranas -->
     <link rel="preconnect" href="https://docs.google.com">
     <link rel="preconnect" href="https://drive.google.com">
@@ -45,6 +45,12 @@
     <link rel="icon" href="img/logo-colegio.svg" type="image/svg+xml">
     <link rel="icon" href="img/logo-192.png" sizes="192x192">
     <link rel="apple-touch-icon" href="img/logo-192.png">
+    <!-- App instalable (PWA): manifiesto + sw.js; en iPhone, «Añadir a pantalla de inicio» usa estas etiquetas -->
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Al-Ándalus">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <!-- Sin JavaScript: ni pantalla de carga ni esqueleto, solo el aviso de <main> -->
     <noscript><style>.loader-static, #app > :not(noscript) { display: none !important; }</style></noscript>
 </head>
@@ -89,6 +95,13 @@
                         <circle cx="17.4" cy="6.6" r="0.6" fill="currentColor"></circle>
                     </svg>
                 </a>
+                <!-- Descargar como app (solo icono): js/ui/install.js; en iPhone muestra los pasos de «Añadir a pantalla de inicio» -->
+                <button type="button" class="icon-btn" data-install aria-label="Descargar como app" data-translate-aria-label="install_app_label">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <path d="M12 3v11M7.5 9.5 12 14l4.5-4.5"></path>
+                        <path d="M5 16v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"></path>
+                    </svg>
+                </button>
                 <!-- Compartir (solo icono): js/ui/share.js; el mensaje de «enlace copiado» aparece bajo el botón -->
                 <button type="button" class="icon-btn" data-share aria-label="Compartir este sitio" data-translate-aria-label="share_site">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">

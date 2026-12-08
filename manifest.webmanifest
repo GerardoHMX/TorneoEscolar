@@ -1,0 +1,17 @@
+{
+  "name": "Torneo escolar de Fútbol Sala Al-Ándalus",
+  "short_name": "Al-Ándalus",
+  "description": "Torneo escolar de Fútbol Sala Al-Ándalus del Colegio San Francisco de Asís",
+  "lang": "es",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#d19b22",
+  "icons": [
+    { "src": "img/logo-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/logo-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/logo-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
