@@ -755,3 +755,13 @@ body { padding-bottom: calc(var(--bottomnav-h) + env(safe-area-inset-bottom)); }
      focus() no surtía efecto (foco en <body>). Sin transiciones en los paneles que se muestran/ocultan. */
   #moreSheet, #moreSheet *, .dnav__panel, .dnav__panel *, .sheet-scrim { transition-property: none !important; }
 }
+
+/* «Descargar como app»: botones [data-install] (cabecera y pie) y pasos del modal (js/ui/install.js) */
+[data-install][hidden] { display: none !important; }
+button.footer__social { background: transparent; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+.install-steps { margin: 0; padding-left: 1.4rem; display: grid; gap: 0.75rem; list-style: decimal; line-height: 1.5; }
+.install-steps__icon { display: inline-block; width: 1.25em; height: 1.25em; vertical-align: -0.25em; color: #0a84ff; }
+@media (max-width: 349.98px) { /* 320px: un icono más en la cabecera */
+  .header-tools .icon-btn { width: 32px; height: 32px; }
+  .header-tools .icon-btn svg { width: 20px; height: 20px; }
+}
