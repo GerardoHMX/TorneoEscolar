@@ -15,7 +15,6 @@ import { initScrollProgress } from './ui/progress.js';
 import { observeReveal } from './ui/reveal.js';
 import { renderNav } from './ui/nav.js';
 import { renderFooter } from './ui/footer.js';
-import { initFeedback, isFeedbackEnabled } from './ui/feedback.js';
 import { createRefreshControl } from './ui/refresh.js';
 import { bindShare, buildSharePayload } from './ui/share.js';
 import { bindInstall, initInstall } from './ui/install.js';
@@ -307,8 +306,6 @@ function applyConfig(config) {
   });
 
   if (shouldLoadAnalytics(location.hostname)) initAnalytics(v('GA_TRACKING_ID'));
-  // FEEDBACK_ACTIVO = NO pausa la valoración (vacío o sin la fila = activa, como siempre).
-  initFeedback(v('FEEDBACK_SCRIPT_URL'), t, { enabled: isFeedbackEnabled(v('FEEDBACK_ACTIVO')) });
 }
 
 /** «Compartir este sitio»: siempre la URL canónica; título de la pestaña (lleva TORNEO_NOMBRE). */

@@ -1,6 +1,6 @@
 // Pie de página (#site-footer), portado del <footer> de index.html antiguo (466da58, l.483-533): logo del
 // colegio (archivo local img/logo-colegio.svg) y sus datos desde CONFIGURACION, nombre y temporada del torneo, Instagram y el crédito
-// «Realizado por Gerardo Huizar Castro» con la licencia CC BY-NC-SA 4.0. Junto a Instagram, el icono
+// «Realizado por Gerardo Huizar Castro». Junto a Instagram, el icono
 // «Compartir este sitio» ([data-share]; lo cablea js/ui/share.js tras cada repintado del pie) y el enlace
 // «Anotar marcador» a captura.html (página de quien anota el directo; pide iniciar sesión), en otra pestaña.
 // Seguridad: todo pasa por `html` (escape); enlaces por safeUrl (solo https);
@@ -35,12 +35,10 @@ const ICON = {
   insta: html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor"></circle></svg>`,
 };
 
-const CC = ['cc', 'by', 'nc', 'sa'];
-
 /**
  * @param {Record<string, string>} [config] CONFIGURACION (parseConfig)
  * @param {(key: string, fallback?: string) => string} t
- * @param {{assetBase?: string}} [opts] prefijo de rutas locales (img/profile.jpg) si la página no está en la raíz
+ * @param {{assetBase?: string}} [opts] prefijo de rutas locales (img/logo-colegio.svg) si la página no está en la raíz
  * @returns {import('../core/dom.js').SafeHtml}
  */
 export function renderFooter(config, t, opts = {}) {
@@ -96,12 +94,10 @@ export function renderFooter(config, t, opts = {}) {
         <p class="footer__share-status" role="status" aria-live="polite" data-share-status></p>
       </div>
     </div>
-    <div class="footer__credit" xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/">
-      <a class="footer__avatar" rel="noopener noreferrer" href="https://github.com/GerardoHMX" target="_blank" tabindex="-1" aria-hidden="true"><img src="${base}img/profile.jpg" alt="" width="40" height="40" loading="lazy"></a>
+    <div class="footer__credit">
       <p class="footer__made">
-        <a property="dct:title" rel="cc:attributionURL noopener noreferrer" href="https://github.com/GerardoHMX/TorneoEscolar" target="_blank">${t('footer_made_by', 'Realizado por')}</a>
-        <a rel="cc:attributionURL dct:creator noopener noreferrer" property="cc:attributionName" href="https://github.com/GerardoHMX" target="_blank">Gerardo Huizar Castro</a>
-        <a class="footer__license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer">${t('footer_license', 'bajo licencia')} <span class="footer__cc-name">CC BY-NC-SA 4.0</span><span class="footer__cc" aria-hidden="true">${CC.map((k) => html`<img src="https://mirrors.creativecommons.org/presskit/icons/${k}.svg?ref=chooser-v1" alt="" width="18" height="18" loading="lazy">`)}</span></a>
+        <a href="https://github.com/GerardoHMX/TorneoEscolar" target="_blank" rel="${EXT}">${t('footer_made_by', 'Realizado por')}</a>
+        <a href="https://github.com/GerardoHMX" target="_blank" rel="${EXT}">Gerardo Huizar Castro</a>
       </p>
     </div>
   </div>`;

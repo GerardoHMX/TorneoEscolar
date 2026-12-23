@@ -68,7 +68,6 @@ TorneoEscolar-main/
 │   ├── roster.css          # Plantillas de equipos
 │   ├── theme-sport.css     # Tema deportivo
 │   ├── loader.css          # Pantalla de carga
-│   ├── feedback.css        # Mensajes de retroalimentación
 │   ├── motion.css          # Animaciones y transiciones
 │   ├── marcador.css        # Pantalla de la TV (independiente, sin Tailwind)
 │   └── captura.css         # Página de captura (independiente, sin Tailwind)
@@ -135,7 +134,6 @@ TorneoEscolar-main/
 │       ├── share.js        # Compartir en redes
 │       ├── media.js        # Gestión de medios
 │       ├── focus.js        # Gestión del foco
-│       ├── feedback.js     # Mensajes al usuario
 │       ├── footer.js       # Pie de página
 │       ├── refresh.js      # Recarga de datos
 │       ├── clip.js         # Vídeos propios de la galería

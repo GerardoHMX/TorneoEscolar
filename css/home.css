@@ -986,14 +986,11 @@
   font-size: var(--fs-sm);
   text-align: center;
 }
-.footer__avatar { display: inline-grid; place-items: center; min-width: var(--tap); min-height: var(--tap); border-radius: 50%; }
-.footer__avatar img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--gold-300); }
+/* En móvil deja sitio al botón «Opinar» del widget, que flota abajo a la izquierda */
+@media (max-width: 639.98px) { .footer__credit { padding-bottom: 4.5rem; } }
 .footer__made { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.3rem 0.4rem; margin: 0; }
 .footer__made a { display: inline-flex; align-items: center; min-height: var(--tap); text-decoration-color: rgb(234 200 113 / 0.5); }
 .footer__made a:hover { text-decoration-color: var(--gold-300); }
-.footer__license { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.4rem; }
-.footer__cc { display: inline-flex; gap: 3px; padding: 3px 6px; border-radius: var(--radius-pill); background: var(--gold-100); }
-.footer__cc img { width: 16px; height: 16px; }
 
 /* «Actualizar datos» (js/ui/refresh.js): discreto, bajo Instagram; el mensaje reserva su línea (sin saltos) */
 .data-refresh { display: flex; flex-direction: column; align-items: inherit; gap: 0.35rem; margin-top: 0.75rem !important; }
